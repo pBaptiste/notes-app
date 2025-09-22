@@ -105,3 +105,10 @@ body {
   font-size: var(--text-size-xs);
   letter-spacing: var(--letter-spacing-wide);
 }
+
+/* Remove the default autofill styles */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: var(--neutral-950); /* or your desired text color */
+  transition: background-color 5000s ease-in-out 0s;
+}

@@ -2,7 +2,7 @@ import { getNoteById, getNotes, searchNotes } from '@/auth/actions'
 import { notFound } from 'next/navigation'
 import NotesHeader from '@/components/NotesHeader'
 import NotesList from '@/components/NotesList'
-import NoteDetail from '@/components/NoteDetail'
+import NoteForm from '@/components/NoteForm'
 
 interface NotePageProps {
   params: {
@@ -24,7 +24,7 @@ export default async function NotePage({ params, searchParams }: NotePageProps) 
         <NotesHeader title="All Notes" />
         <div className="flex-1 flex overflow-hidden">
           <NotesList notes={notes} searchQuery={query} />
-          <NoteDetail note={note} />
+          <NoteForm note={note} />
         </div>
       </div>
     )
