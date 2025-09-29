@@ -21,24 +21,14 @@ export function useToast() {
     setToasts(prev => prev.filter(toast => toast.id !== id))
   }, [])
 
-  const showSuccess = useCallback((title: string, message: string) => {
-    addToast({ type: 'success', title, message })
-  }, [addToast])
-
-  const showError = useCallback((title: string, message: string) => {
-    addToast({ type: 'error', title, message })
-  }, [addToast])
-
-  const showInfo = useCallback((title: string, message: string) => {
-    addToast({ type: 'info', title, message })
+  const showSuccess = useCallback((title: string, linkText: string, linkHref: string) => {
+    addToast({ title, linkText, linkHref })
   }, [addToast])
 
   return {
     toasts,
     addToast,
     removeToast,
-    showSuccess,
-    showError,
-    showInfo
+    showSuccess
   }
 }

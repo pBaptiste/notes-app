@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Serif, Source_Code_Pro } from "next/font/google";
 import "../styles/globals.css";
 import { getUser } from '@/auth/server'
 import { redirect } from 'next/navigation'
 import Sidebar from '@/components/Sidebar'
+import { FontProvider } from '@/contexts/FontContext'
+import { ThemeProvider } from '@/contexts/ThemeContext'
 
 const interSans = Inter({
   variable: "--font-inter-sans",
+  subsets: ["latin"],
+});
+
+const notoSerif = Noto_Serif({
+  variable: "--font-noto-serif",
+  subsets: ["latin"],
+});
+
+const sourceCodePro = Source_Code_Pro({
+  variable: "--font-source-code-pro",
   subsets: ["latin"],
 });
 
@@ -29,14 +41,18 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${interSans.variable} antialiased`}
+        className={`${interSans.variable} ${notoSerif.variable} ${sourceCodePro.variable} antialiased`}
       >
-        <div className="flex h-screen bg-white">
-          <Sidebar />
-          <main className="flex-1 flex flex-col overflow-hidden">
-            {children}
-          </main>
-        </div>
+        <ThemeProvider>
+          <FontProvider>
+            <div className="flex h-screen bg-white dark:bg-neutral-950">
+              <Sidebar />
+              <main className="flex-1 flex flex-col overflow-hidden">
+                {children}
+              </main>
+            </div>
+          </FontProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

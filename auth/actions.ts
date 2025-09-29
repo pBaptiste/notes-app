@@ -304,7 +304,12 @@ export async function getUserTags() {
   
   const tags = await prisma.tag.findMany({
     where: {
-      userId: user.id
+      userId: user.id,
+      notes: {
+        some: {
+          archived: false
+        }
+      }
     },
     include: {
       _count: {

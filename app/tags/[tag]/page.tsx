@@ -1,7 +1,7 @@
 import { getNotes, searchNotes } from '@/auth/actions'
 import NotesHeader from '@/components/NotesHeader'
 import NotesList from '@/components/NotesList'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 interface TagPageProps {
   params: {
@@ -34,18 +34,6 @@ export default async function TagPage({ params, searchParams }: TagPageProps) {
     notFound()
   }
 
-  return (
-    <div className="flex flex-col h-full">
-      <NotesHeader title="Tagged Notes" tagName={tagName} />
-      <div className="flex-1 flex overflow-hidden">
-        <NotesList notes={notes} searchQuery={query} />
-        <div className="flex-1 p-6 bg-gray-50">
-          <div className="text-center text-gray-500 mt-20">
-            <p className="text-lg">Select a note to view</p>
-            <p className="text-sm mt-2">or create a new one</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  // If there are notes available, automatically show the first one
+  redirect(`/notes/${notes[0].id}${query ? `?q=${encodeURIComponent(query)}` : ''}`)
 }

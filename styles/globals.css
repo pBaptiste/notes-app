@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --neutral-950: #0E121B;
   --neutral-900: #191B25;
@@ -32,8 +34,6 @@
 }
 
 @theme inline {
-  /* --color-background: var(--beige-100);
-  --color-foreground: var(--grey-900); */
   --color-neutral-950: var(--neutral-950);
   --color-neutral-900: var(--neutral-900);
   --color-neutral-800: var(--neutral-800);
@@ -54,19 +54,33 @@
   --color-red-100: var(--red-100);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
 
 body {
   background: white;
-  color: var(--color-neutral-700);
-  font-family: var(--font-sans);
+  color: var(--neutral-700);
+  font-family: var(--font-inter-sans);
   letter-spacing: 0px;
   line-height: var(--line-height);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode styles */
+.dark body {
+  background: var(--neutral-950);
+  color: var(--neutral-300);
+}
+
+/* Font Family Classes */
+.font-sans {
+  font-family: var(--font-inter-sans);
+}
+
+.font-serif {
+  font-family: var(--font-noto-serif);
+}
+
+.font-mono {
+  font-family: var(--font-source-code-pro);
 }
 
 /* Text Presets */

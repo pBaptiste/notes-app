@@ -8,18 +8,18 @@ export default async function Sidebar() {
   const tags = await getUserTags()
 
   return (
-    <div className="w-64 border-r border-neutral-200 h-full flex flex-col pt-6 px-4">
+    <div className="dark:bg-neutral-950 w-64 border-r border-neutral-200 dark:border-neutral-800 h-full flex flex-col pt-6 px-4">
       {/* Logo */}
       <div className="w-[5.938rem] h-7 mb-7">
-        <Image src={logo} alt='Notes app logo' className='w-full h-full object-cover'/>
+        <Image src={logo} alt='Notes app logo' className='w-full h-full object-cover dark:invert'/>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1">
-        <div className="space-y-1 pb-2 border-b border-neutral-200">
+        <div className="space-y-1 pb-2 border-b border-neutral-200 dark:border-neutral-800">
           <Link 
             href="/"
-            className="flex items-center gap-2 pl-3 pr-4 py-2.5 text-preset-4 text-neutral-700 rounded-[.5rem] hover:bg-neutral-100 hover:text-neutral-950 group"
+            className="flex items-center gap-2 pl-3 pr-4 py-2.5 text-preset-4 text-neutral-700 dark:text-neutral-200 rounded-[.5rem] hover:bg-neutral-100 hover:text-neutral-950 dark:hover:bg-neutral-800 dark:hover:text-white focus:outline-neutral-950 dark:focus:outline-neutral-300 group"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" className='fill-current group-hover:fill-blue-500 transition-colors'>
                 <path fillRule="evenodd" d="M4.496 8.025a.75.75 0 0 1 .75.75v8.675a2.314 2.314 0 0 0 2.314 2.314h8.88a2.314 2.314 0 0 0 2.313-2.314V8.775a.75.75 0 0 1 1.5 0v8.675a3.814 3.814 0 0 1-3.814 3.814H7.56a3.814 3.814 0 0 1-3.814-3.814V8.775a.75.75 0 0 1 .75-.75Z" clipRule="evenodd"/>
@@ -29,12 +29,12 @@ export default async function Sidebar() {
 
             <span className='flex-1'> All Notes</span>
             
-            <Image src={rightArrow} alt='right arrow icon' className='hidden group-hover:block'/>
+            <Image src={rightArrow} alt='right arrow icon' className='hidden group-hover:block dark:invert'/>
           </Link>
 
           <Link 
             href="/archived"
-           className="flex items-center gap-2 pl-3 pr-4 py-2.5 text-preset-4 text-neutral-700 rounded-[.5rem] hover:bg-neutral-100 hover:text-neutral-950 group"
+           className="flex items-center gap-2 pl-3 pr-4 py-2.5 text-preset-4 text-neutral-700 dark:text-neutral-200 rounded-[.5rem] hover:bg-neutral-100 hover:text-neutral-950 dark:hover:bg-neutral-800 dark:hover:text-white focus:outline-neutral-950 dark:focus:outline-neutral-300 group"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" className='stroke-current group-hover:stroke-blue-500 transition-colors'>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M21 7.782v8.435C21 19.165 18.919 21 15.974 21H8.026C5.081 21 3 19.165 3 16.216V7.782C3 4.834 5.081 3 8.026 3h7.948C18.919 3 21 4.843 21 7.782Z"/>
@@ -43,7 +43,7 @@ export default async function Sidebar() {
            
             <span className='flex-1'> Archived Notes</span>
 
-            <Image src={rightArrow} alt='right arrow icon' className='hidden group-hover:block'/>
+            <Image src={rightArrow} alt='right arrow icon' className='hidden group-hover:block dark:invert'/>
           </Link>
         </div>
 
@@ -57,7 +57,7 @@ export default async function Sidebar() {
               <Link
                 key={tag.id}
                 href={`/tags/${tag.name}`}
-               className="flex items-center gap-2 pl-3 pr-4 py-2.5 text-preset-4 text-neutral-700 rounded-[.5rem] hover:bg-neutral-100 hover:text-neutral-950 group"
+               className="flex items-center gap-2 pl-3 pr-4 py-2.5 text-preset-4 text-neutral-700 dark:text-neutral-200 rounded-[.5rem] hover:bg-neutral-100 hover:text-neutral-950 dark:hover:bg-neutral-800 dark:hover:text-white focus:outline-neutral-950 dark:focus:outline-neutral-300 group"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" className='stroke-current group-hover:stroke-blue-500 transition-colors'>
                     <path  strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M3.016 5.966c.003-1.411 1.07-2.677 2.456-2.916.284-.05 3.616-.042 4.995-.041 1.364 0 2.527.491 3.49 1.452 2.045 2.042 4.088 4.085 6.128 6.13 1.208 1.21 1.224 3.066.022 4.28a805.496 805.496 0 0 1-5.229 5.228c-1.212 1.201-3.069 1.186-4.279-.022-2.064-2.058-4.127-4.115-6.182-6.182-.795-.8-1.264-1.766-1.368-2.895-.084-.903-.035-4.26-.033-5.034Z" clipRule="evenodd"/>
@@ -66,16 +66,10 @@ export default async function Sidebar() {
 
                 <span className='flex-1'>{tag.name}</span>
 
-                <Image src={rightArrow} alt='right arrow icon' className='hidden group-hover:block'/>
+                <Image src={rightArrow} alt='right arrow icon' className='hidden group-hover:block dark:invert'/>
             
               </Link>
             ))}
-
-            {tags.length === 0 && (
-              <p className="px-3 py-2 text-sm text-gray-400">
-                No tags yet
-              </p>
-            )}
           </div>
         </div>
       </nav>

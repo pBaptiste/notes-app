@@ -17,13 +17,14 @@ export default async function NotePage({ params, searchParams }: NotePageProps) 
   try {
     const note = await getNoteById(params.id)
     const query = searchParams.q
-    const notes = query ? await searchNotes(query, false) : await getNotes(false) // Get all notes for the sidebar
+    // Determine if we should show archived or regular notes based on the note's archived status
+    const notes = query ? await searchNotes(query, note.archived) : await getNotes(note.archived)
     
     return (
       <div className="flex flex-col h-full">
-        <NotesHeader title="All Notes" />
+        <NotesHeader title={note.title} />
         <div className="flex-1 flex overflow-hidden">
-          <NotesList notes={notes} searchQuery={query} />
+          <NotesList notes={notes} searchQuery={query} showCreateButton={!note.archived} />
           <NoteForm note={note} />
         </div>
       </div>
